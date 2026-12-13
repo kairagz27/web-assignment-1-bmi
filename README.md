@@ -11,13 +11,13 @@ My goal was to build a small web app with Node.js and Express. I built it to rea
 
 I ran `npm init -y` to create the project and `npm install express` to add Express. I included `package.json` and `package-lock.json` so the same dependencies can be installed again with `npm ci`.
 
-![Node and npm versions and successful Express installation](screenshots/01-setup.png)
+![Windows PowerShell showing Node.js, npm, and successful dependency installation](screenshots/01-setup.png)
 
 ## 2. I started the Express server on port 3000
 
 I created the Express app in `server.js`, set up the routes, and started the server on port 3000. I checked that it responded to requests from the browser and the command line.
 
-![Server listening on port 3000 and responding to GET](screenshots/02-server.png)
+![Windows PowerShell showing the server running on port 3000](screenshots/02-server.png)
 
 ## 3. I parsed the form data
 
