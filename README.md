@@ -23,7 +23,7 @@ I created the Express app in `server.js`, set up the routes, and started the ser
 
 I added `app.use(express.urlencoded({ extended: true }))` before the routes so I could read the form values from `req.body.weight` and `req.body.height`.
 
-![Middleware and routes from server.js](screenshots/03-middleware.png)
+![Windows PowerShell showing the form middleware and routes in server.js](screenshots/03-middleware.jpg)
 
 ## 4. I added the routes and validated the input
 
