@@ -7,18 +7,6 @@
 
 Build a small Node.js and Express web service that receives an HTML form, checks the input on the server, calculates BMI, and returns a result on the web page.
 
-## Run locally
-
-1. Install Node.js 18 or newer. See the [Express installation guide](https://expressjs.com/en/5x/starter/installing/).
-2. Open a terminal in the project folder and run:
-
-```bash
-npm ci
-npm start
-```
-
-3. Open <http://localhost:3000>. Stop the server with **Ctrl+C**.
-
 ## 1. Create the Node.js project
 
 Initialize the project with `npm init -y` and install Express with `npm install express`. The project includes `package.json` and `package-lock.json` so the dependency can be installed again with `npm ci`.
