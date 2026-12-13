@@ -5,37 +5,37 @@
 
 ## Objective
 
-Build a small Node.js and Express web service that receives an HTML form, checks the input on the server, calculates BMI, and returns a result on the web page.
+My goal was to build a small web app with Node.js and Express. I built it to read an HTML form, check the input on the server, calculate BMI, and show the result on the page.
 
-## 1. Create the Node.js project
+## 1. I initialized the Node.js project
 
-Initialize the project with `npm init -y` and install Express with `npm install express`. The project includes `package.json` and `package-lock.json` so the dependency can be installed again with `npm ci`.
+I ran `npm init -y` to create the project and `npm install express` to add Express. I included `package.json` and `package-lock.json` so the same dependencies can be installed again with `npm ci`.
 
 ![Node and npm versions and successful Express installation](screenshots/01-setup.png)
 
-## 2. Start the Express server on port 3000
+## 2. I started the Express server on port 3000
 
-`server.js` creates the Express application, defines the routes, and starts listening on port 3000. The browser and the command line can both send requests to that address.
+I created the Express app in `server.js`, set up the routes, and started the server on port 3000. I checked that it responded to requests from the browser and the command line.
 
 ![Server listening on port 3000 and responding to GET](screenshots/02-server.png)
 
-## 3. Parse the form data
+## 3. I parsed the form data
 
-`app.use(express.urlencoded({ extended: true }))` runs before the routes. It turns the submitted form fields into `req.body.weight` and `req.body.height`.
+I added `app.use(express.urlencoded({ extended: true }))` before the routes so I could read the form values from `req.body.weight` and `req.body.height`.
 
 ![Middleware and routes from server.js](screenshots/03-middleware.png)
 
-## 4. Add the routes and validate input
+## 4. I added the routes and validated the input
 
-`GET /` returns the HTML form. `POST /calculate-bmi` receives the form fields and calls the function in `bmi.js`. A missing, invalid, zero, or negative value produces HTTP 400 and a clear error message. The server checks the values even when the browser's form validation is bypassed.
+I used `GET /` to show the HTML form and `POST /calculate-bmi` to send the form values to the function in `bmi.js`. I made the server return HTTP 400 with a clear message if a value is missing, invalid, zero, or negative. I checked the values on the server even when the browser’s validation was bypassed.
 
 ![Desktop GET form](screenshots/04-form.png)
 
 ![Invalid POST returns a message on the page](screenshots/04-validation.png)
 
-## 5. Calculate BMI and show the result
+## 5. I calculated BMI and showed the result
 
-The formula is **BMI = weight in kg / height in meters²**. A successful POST returns HTTP 200 and HTML showing the number and category.
+I calculated BMI by dividing the weight in kilograms by the square of the height in meters. I returned HTTP 200 with a page showing the BMI and its category.
 
 | BMI | Category |
 | --- | --- |
@@ -44,16 +44,16 @@ The formula is **BMI = weight in kg / height in meters²**. A successful POST re
 | 25 to below 30 | Overweight |
 | 30 or higher | Obese |
 
-The handout leaves small gaps near 24.9 and 29.9. The checks use 25 and 30 as the start of the next categories so that every BMI has a category. The category uses the unrounded BMI; the page shows two decimal places.
+I used 25 and 30 as the start of the next categories to avoid gaps near 24.9 and 29.9. I used the unrounded BMI to choose the category and showed two decimal places on the page.
 
 ![POST result: 70 kg and 1.75 m gives 22.86, Normal weight](screenshots/05-result.png)
 
-## 6. Style the form and make it responsive
+## 6. I styled the form and made it responsive
 
-`public/styles.css` styles the form, button, and four color-coded results. The desktop form uses two columns, while the mobile form stacks the fields. Required numeric fields give immediate browser feedback. The result also has a text label, so it does not rely on color alone.
+I styled the form, the button, and the four result colors in `public/styles.css`. I used two columns on desktop and stacked the fields on mobile. I made the number fields required and added a text label so the result doesn’t depend on color alone.
 
 ![Responsive calculator with the yellow Overweight result](screenshots/06-mobile.png)
 
 ## Summary
 
-The project uses three small JavaScript files: `server.js` handles HTTP, `bmi.js` calculates and categorizes the BMI, and `page.js` returns the HTML. The main lesson is that browser validation helps the user, but the server must still validate every request. The screenshots show the project running locally.
+I split the app into three files. I used `server.js` for HTTP requests, `bmi.js` for the calculation and categories, and `page.js` for the HTML. I learned that checking the input in the browser helps the user, but I still need to check every request on the server. I included screenshots to show how the app works.
