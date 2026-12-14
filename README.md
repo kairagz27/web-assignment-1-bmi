@@ -15,7 +15,7 @@ I ran `npm init -y` to create the project and `npm install express` to add Expre
 
 ## 2. I started the Express server on port 3000
 
-I created the Express app in `server.js`, set up the routes, and started the server on port 3000. I checked that it responded to requests from the browser and the command line.
+I created the Express app in `server.js`, set up the routes, and started the server on port 3000. I put the HTML form in `index.html` and read it once when the server starts. I checked that it responded to requests from the browser and the command line.
 
 ![Windows PowerShell showing the server running on port 3000](screenshots/02-server.png)
 
@@ -23,11 +23,13 @@ I created the Express app in `server.js`, set up the routes, and started the ser
 
 I added `app.use(express.urlencoded({ extended: true }))` before the routes so I could read the form values from `req.body.weight` and `req.body.height`.
 
+The screenshot shows the same middleware and request fields before I combined the JavaScript files.
+
 ![Windows PowerShell showing the form middleware and routes in server.js](screenshots/03-middleware.jpg)
 
 ## 4. I added the routes and validated the input
 
-I used `GET /` to show the HTML form and `POST /calculate-bmi` to send the form values to the function in `bmi.js`. I made the server return HTTP 400 with a clear message if a value is missing, invalid, zero, or negative. I checked the values on the server even when the browser’s validation was bypassed.
+I used `GET /` to show the HTML form and `POST /calculate-bmi` to pass the form values to `calculateBmi` in `server.js`. I made the server return HTTP 400 with a clear message if a value is missing, invalid, zero, or negative. I checked the values on the server even when the browser’s validation was bypassed.
 
 ![Desktop GET form](screenshots/04-form.png)
 
@@ -35,7 +37,7 @@ I used `GET /` to show the HTML form and `POST /calculate-bmi` to send the form 
 
 ## 5. I calculated BMI and showed the result
 
-I calculated BMI by dividing the weight in kilograms by the square of the height in meters. I returned HTTP 200 with a page showing the BMI and its category.
+I calculated BMI by dividing the weight in kilograms by the square of the height in meters. I used `renderPage` to replace the `{{result}}` marker in `index.html` with the BMI result or an error message. I returned HTTP 200 for a successful calculation.
 
 | BMI | Category |
 | --- | --- |
@@ -56,4 +58,4 @@ I styled the form, the button, and the four result colors in `public/styles.css`
 
 ## Summary
 
-I split the app into three files. I used `server.js` for HTTP requests, `bmi.js` for the calculation and categories, and `page.js` for the HTML. I learned that checking the input in the browser helps the user, but I still need to check every request on the server. I included screenshots to show how the app works.
+I kept the routes, input checks, BMI calculation, and response logic in `server.js`. I kept the form in `index.html` and the styles in `public/styles.css`. I learned that checking the input in the browser helps the user, but I still need to check every request on the server. I included screenshots to show how the app works.
